@@ -1,6 +1,6 @@
 # Internship search agent
 
-An AI agent that looks for internships at top companies that combine **technology, AI and finance** in São Paulo (or remote/hybrid in Brazil), filters them against my profile, and emails me a detailed summary three times a week.
+An AI agent that looks for internships at top companies that combine **technology, AI and finance** in São Paulo (or remote/hybrid in Brazil), filters them against my profile, and emails me a detailed summary once a week (Mondays).
 
 Built by Thomas Martins (Economics, FGV EESP · Vice President of FGV Quant).
 
@@ -18,7 +18,7 @@ Filtered out: "pure" quant finance (quant or investment managers, trading desks,
 ## How it works
 
 ```
-Schedule (Mon, Wed, Fri at 5:43 pm, Brasília time)
+Schedule (Mondays at 1:40 pm, Brasília time, so the email lands around 2 pm)
         │
         ▼
 Claude agent (scheduled task, runs in the cloud)
@@ -43,7 +43,7 @@ Each job in the email gets a full breakdown: about the team, responsibilities, r
 
 - **No LinkedIn**: LinkedIn blocks automated reading (robots.txt), so the agent looks for the same job on Gupy or the company's career page instead.
 - **Never make things up**: only jobs the agent actually opened make it in, with verified links and dates. Anything a page doesn't state is reported as "não informado" (not stated).
-- **New jobs only**: priority goes to jobs posted in the last 3 to 4 days, and the history in `vagas/historico.csv` prevents resending.
+- **New jobs only**: priority goes to jobs posted in the last 7 days, and the history in `vagas/historico.csv` prevents resending.
 - **No server and no API key**: runs as a scheduled Claude task, with no infrastructure of its own.
 
 ## Structure
